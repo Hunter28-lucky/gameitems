@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHICKEN ROAD</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="left-section">
+                <div class="logo">
+                    <span class="chicken-text">CHICKEN</span>
+                    <div class="egg-icon">🥚</div>
+                    <span class="road-text">ROAD</span>
+                </div>
+                <div class="live-wins">
+                    <span class="live-text">Live wins</span>
+                    <div class="online-indicator">
+                        <div class="green-dot"></div>
+                        <span>Online: 39817</span>
+                    </div>
+                    <div class="recent-win">
+                        <div class="avatar">👤</div>
+                        <span class="username">Turquoise Sm...</span>
+                        <span class="win-amount">+$420.00</span>
+                    </div>
+                </div>
+            </div>
+            <div class="right-section">
+                <button class="help-btn">
+                    <div class="info-icon">ℹ</div>
+                    How to play?
+                </button>
+                <div class="balance">
+                    <span class="dollar-icon">$</span>
+                    <span class="balance-amount">1 000 000</span>
+                    <span class="currency">$</span>
+                </div>
+                <button class="fullscreen-btn">⛶</button>
+                <button class="menu-btn">☰</button>
+            </div>
+        </header>
+
+        <!-- Main Game Area -->
+        <main class="game-area">
+            <div class="road-background">
+                <div class="road-lanes">
+                    <div class="lane" data-lane="1">
+                        <div class="multiplier-circle" data-multiplier="1.03">1.03x</div>
+                        <div class="grate" data-lane="1">
+                            <div class="trap-indicator"></div>
+                        </div>
+                    </div>
+                    <div class="lane" data-lane="2">
+                        <div class="multiplier-circle" data-multiplier="1.07">1.07x</div>
+                        <div class="grate" data-lane="2"></div>
+                    </div>
+                    <div class="lane" data-lane="3">
+                        <div class="multiplier-circle" data-multiplier="1.12">1.12x</div>
+                        <div class="grate" data-lane="3"></div>
+                    </div>
+                    <div class="lane" data-lane="4">
+                        <div class="multiplier-circle" data-multiplier="1.17">1.17x</div>
+                        <div class="grate" data-lane="4"></div>
+                    </div>
+                    <div class="lane" data-lane="5">
+                        <div class="multiplier-circle" data-multiplier="1.23">1.23x</div>
+                        <div class="grate" data-lane="5"></div>
+                    </div>
+                    <div class="lane" data-lane="6">
+                        <div class="multiplier-circle" data-multiplier="1.29">1.29x</div>
+                        <div class="grate" data-lane="6"></div>
+                    </div>
+                </div>
+                <div class="chicken-character">
+                    <img src="Assets/chicken.png" alt="Chicken" class="chicken-img">
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Control Panel -->
+        <div class="control-panel">
+            <div class="betting-controls">
+                <div class="bet-input-container">
+                    <button class="min-btn">MIN</button>
+                    <div class="bet-amount">0.6</div>
+                    <button class="max-btn">MAX</button>
+                </div>
+                <div class="quick-bet-buttons">
+                    <button class="quick-bet" data-amount="0.5">0.5 $</button>
+                    <button class="quick-bet" data-amount="1">1 $</button>
+                    <button class="quick-bet" data-amount="2">2 $</button>
+                    <button class="quick-bet" data-amount="7">7 $</button>
+                </div>
+            </div>
+            
+            <div class="difficulty-section">
+                <span class="difficulty-label">Difficulty</span>
+                <div class="difficulty-buttons">
+                    <button class="difficulty-btn active" data-difficulty="easy">Easy</button>
+                    <button class="difficulty-btn" data-difficulty="medium">Medium</button>
+                    <button class="difficulty-btn" data-difficulty="hard">Hard</button>
+                    <button class="difficulty-btn" data-difficulty="hardcore">Hardcore</button>
+                </div>
+            </div>
+            
+            <div class="collision-chance">
+                <span class="collision-label">Chance of collision</span>
+                <div class="collision-value">25%</div>
+            </div>
+            
+            <button class="play-btn">Play</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
