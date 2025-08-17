@@ -1,0 +1,469 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #0a0a0a;
+    color: white;
+    overflow: hidden;
+}
+
+.game-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Top Bar Styles */
+.top-bar {
+    height: 120px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 32px;
+    border-bottom: 2px solid #2d3748;
+}
+
+.left-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.chicken-text, .road-text {
+    font-size: 32px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 2px;
+}
+
+.egg-icon {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #ffd700, #ffed4e);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 4px 8px rgba(255, 215, 0, 0.3);
+}
+
+.live-wins {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.live-text {
+    font-size: 14px;
+    color: #a0aec0;
+    font-weight: 500;
+}
+
+.online-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #a0aec0;
+}
+
+.green-dot {
+    width: 8px;
+    height: 8px;
+    background: #48bb78;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.recent-win {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+}
+
+.avatar {
+    width: 20px;
+    height: 20px;
+    background: #e53e3e;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+}
+
+.username {
+    color: #a0aec0;
+}
+
+.win-amount {
+    color: #48bb78;
+    font-weight: 600;
+}
+
+.right-section {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.help-btn, .fullscreen-btn, .menu-btn {
+    background: #4a5568;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.help-btn:hover, .fullscreen-btn:hover, .menu-btn:hover {
+    background: #718096;
+}
+
+.info-icon {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.balance {
+    background: #4a5568;
+    border-radius: 8px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+.dollar-icon, .currency {
+    color: #48bb78;
+    font-size: 18px;
+}
+
+.balance-amount {
+    font-size: 18px;
+    color: white;
+}
+
+/* Game Area Styles */
+.game-area {
+    flex: 1;
+    background: linear-gradient(135deg, #1e3a8a 0%, #3730a3 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.road-background {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background-image: 
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 49px,
+            rgba(255, 255, 255, 0.3) 49px,
+            rgba(255, 255, 255, 0.3) 51px
+        );
+}
+
+.road-lanes {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.lane {
+    flex: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.multiplier-circle {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #2d3748, #4a5568);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 700;
+    color: #a0aec0;
+    margin-top: 80px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    border: 2px solid #718096;
+}
+
+.multiplier-circle:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+}
+
+.grate {
+    width: 80px;
+    height: 60px;
+    background: #2d3748;
+    border-radius: 8px 8px 0 0;
+    position: relative;
+    margin-bottom: 40px;
+    border: 2px solid #4a5568;
+}
+
+.trap-indicator {
+    width: 12px;
+    height: 12px;
+    background: #e53e3e;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0.3; }
+}
+
+.chicken-character {
+    position: absolute;
+    left: 60px;
+    bottom: 120px;
+    z-index: 10;
+}
+
+.chicken-img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+/* Control Panel Styles */
+.control-panel {
+    height: 160px;
+    background: #2d3748;
+    border-radius: 16px 16px 0 0;
+    margin: 0 16px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    border-top: 2px solid #4a5568;
+}
+
+.betting-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 200px;
+}
+
+.bet-input-container {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.min-btn, .max-btn {
+    background: #4a5568;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.min-btn:hover, .max-btn:hover {
+    background: #718096;
+}
+
+.bet-amount {
+    font-size: 24px;
+    font-weight: 700;
+    color: white;
+    min-width: 60px;
+    text-align: center;
+}
+
+.quick-bet-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.quick-bet {
+    background: #4a5568;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.quick-bet:hover {
+    background: #718096;
+}
+
+.difficulty-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 200px;
+}
+
+.difficulty-label {
+    font-size: 14px;
+    color: #a0aec0;
+    font-weight: 500;
+}
+
+.difficulty-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.difficulty-btn {
+    background: #4a5568;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.difficulty-btn.active {
+    background: #2d3748;
+    border: 2px solid #718096;
+}
+
+.difficulty-btn:hover:not(.active) {
+    background: #718096;
+}
+
+.collision-chance {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 150px;
+}
+
+.collision-label {
+    font-size: 14px;
+    color: #a0aec0;
+    font-weight: 500;
+}
+
+.collision-value {
+    font-size: 18px;
+    color: white;
+    font-weight: 600;
+    text-align: center;
+    background: #4a5568;
+    padding: 8px 16px;
+    border-radius: 6px;
+}
+
+.play-btn {
+    background: linear-gradient(135deg, #48bb78, #38a169);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    padding: 16px 48px;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    min-width: 120px;
+    box-shadow: 0 8px 16px rgba(72, 187, 120, 0.3);
+}
+
+.play-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(72, 187, 120, 0.4);
+}
+
+.play-btn:active {
+    transform: translateY(0);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .control-panel {
+        flex-wrap: wrap;
+        height: auto;
+        min-height: 160px;
+    }
+    
+    .betting-controls,
+    .difficulty-section,
+    .collision-chance {
+        min-width: 180px;
+    }
+}
+
+@media (max-width: 768px) {
+    .top-bar {
+        padding: 0 16px;
+        height: 100px;
+    }
+    
+    .chicken-text, .road-text {
+        font-size: 24px;
+    }
+    
+    .control-panel {
+        margin: 0 8px;
+        padding: 16px;
+        flex-direction: column;
+        gap: 16px;
+    }
+    
+    .multiplier-circle {
+        width: 80px;
+        height: 80px;
+        font-size: 18px;
+    }
+}
